@@ -15,40 +15,31 @@ interface NavItem {
 const nav: NavItem[] = [
   { label: 'Dashboard', icon: LayoutDashboard, page: 'dashboard' },
   {
-    label: 'Player Management', icon: Users,
-    children: [
-      { label: 'Players', page: 'players' },
-      { label: 'Inventory', page: 'inventory' },
-      { label: 'Codex', page: 'codex' },
-    ]
-  },
-  {
-    label: 'World', icon: Globe,
-    children: [
-      { label: 'World State', page: 'world-state' },
-      { label: 'World Flags', page: 'world-flags' },
-      { label: 'Farm Tiles', page: 'farm-tiles' },
-    ]
-  },
-  {
-    label: 'Game Content', icon: Gamepad2,
-    children: [
-      { label: 'Item Dictionary', page: 'items' },
-      { label: 'Minigames', page: 'minigames' },
-      { label: 'Story Progress', page: 'story-progress' },
-    ]
-  },
-  {
     label: 'Dialogue Management', icon: MessageSquare,
     children: [
-      { label: 'Conversations', page: 'conversations' },
+      { label: 'Question Bank', page: 'conversations' },
+      { label: 'Dialogue Trees', page: 'npc-dialogue' },
     ]
   },
   {
-    label: 'Analytics', icon: TrendingUp,
+    label: 'Psychometric Data', icon: Users,
     children: [
-      { label: 'Player Progress', page: 'analytics' },
-      { label: 'Minigame Statistics', page: 'analytics' },
+      { label: 'OCEAN Scores', page: 'analytics' },
+    ]
+  },
+  {
+    label: 'Telemetry Viewer', icon: TrendingUp,
+    children: [
+      { label: 'Real-time Event Logs', page: 'player-responses' },
+      { label: 'Minigame Statistics', page: 'minigames' },
+      { label: 'Active Players', page: 'players' },
+    ]
+  },
+  {
+    label: 'World & Progress', icon: Globe,
+    children: [
+      { label: 'World Flags', page: 'world-flags' },
+      { label: 'Story Phases', page: 'story-progress' },
     ]
   },
   { label: 'Settings', icon: Settings, page: 'settings' },
@@ -61,7 +52,7 @@ interface Props {
 
 export default function Sidebar({ currentPage, onNavigate }: Props) {
   const [expanded, setExpanded] = useState<Set<string>>(
-    new Set(['Player Management', 'World', 'Game Content', 'Dialogue Management', 'Analytics'])
+    new Set(['Dialogue Management', 'Psychometric Data', 'Telemetry Viewer', 'World & Progress'])
   )
 
   const toggle = (label: string) => {
@@ -83,8 +74,8 @@ export default function Sidebar({ currentPage, onNavigate }: Props) {
           <Sprout size={15} color="white" strokeWidth={2.5} />
         </div>
         <div>
-          <p className="text-[13px] font-semibold text-[#111827] leading-none">HarvestAdmin</p>
-          <p className="text-[10px] text-[#6B7280] mt-0.5">Game Dashboard</p>
+          <p className="text-[13px] font-semibold text-[#111827] leading-none">The Color of Anima</p>
+          <p className="text-[10px] text-[#6B7280] mt-0.5">Village Ekatva Admin</p>
         </div>
       </div>
 
@@ -158,8 +149,8 @@ export default function Sidebar({ currentPage, onNavigate }: Props) {
             <span className="text-[10px] font-bold text-white">AD</span>
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-[12px] font-medium text-[#111827] truncate">Admin User</p>
-            <p className="text-[11px] text-[#9CA3AF] truncate">admin@harvest.game</p>
+            <p className="text-[12px] font-medium text-[#111827] truncate">Psychologist</p>
+            <p className="text-[11px] text-[#9CA3AF] truncate">admin@ekatva.game</p>
           </div>
         </div>
       </div>

@@ -247,7 +247,7 @@ export default function Dashboard() {
               <BarChart data={storyCompletion} layout="vertical" margin={{ left: 0, right: 24, top: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#F3F4F6" horizontal={false} />
                 <XAxis type="number" tick={{ fontSize: 11, fill: '#9CA3AF' }} axisLine={false} tickLine={false} tickFormatter={v => `${v}%`} domain={[0, 100]} />
-                <YAxis type="category" dataKey="chapter" tick={{ fontSize: 11, fill: '#6B7280' }} axisLine={false} tickLine={false} width={38} />
+                <YAxis type="category" dataKey="chapter" tick={{ fontSize: 11, fill: '#6B7280' }} axisLine={false} tickLine={false} width={90} />
                 <Tooltip contentStyle={tooltipStyle} formatter={(v: unknown) => [`${v}%`, 'Completion']} />
                 <Bar dataKey="rate" fill="#2563EB" radius={[0, 4, 4, 0]} maxBarSize={20} />
               </BarChart>
@@ -292,9 +292,8 @@ export default function Dashboard() {
               <button
                 key={f}
                 onClick={() => { setFilter(f); setPage(1) }}
-                className={`text-[12px] px-3 py-1.5 rounded-[7px] font-medium transition-colors cursor-pointer capitalize ${
-                  filter === f ? 'bg-[#111827] text-white' : 'text-[#6B7280] hover:bg-[#F3F4F6]'
-                }`}
+                className={`text-[12px] px-3 py-1.5 rounded-[7px] font-medium transition-colors cursor-pointer capitalize ${filter === f ? 'bg-[#111827] text-white' : 'text-[#6B7280] hover:bg-[#F3F4F6]'
+                  }`}
               >
                 {f === 'all' ? 'All' : STATUS_LABELS[f]}
               </button>

@@ -62,43 +62,43 @@ const playerGrowth = [
 ]
 
 const minigameActivity = [
-  { month: 'Jan', fishing: 6200, farming: 8100, mining: 4300 },
-  { month: 'Feb', fishing: 7100, farming: 9400, mining: 5100 },
-  { month: 'Mar', fishing: 8800, farming: 10200, mining: 5600 },
-  { month: 'Apr', fishing: 7400, farming: 11800, mining: 6200 },
-  { month: 'May', fishing: 9200, farming: 12400, mining: 5800 },
-  { month: 'Jun', fishing: 10100, farming: 13200, mining: 7100 },
-  { month: 'Jul', fishing: 11300, farming: 14200, mining: 8100 },
+  { month: 'Jan', Fishing: 6200, Farming: 8100, Hunting: 4300, Chopping: 2000, 'Gathering Eggs': 3100 },
+  { month: 'Feb', Fishing: 7100, Farming: 9400, Hunting: 5100, Chopping: 2200, 'Gathering Eggs': 3400 },
+  { month: 'Mar', Fishing: 8800, Farming: 10200, Hunting: 5600, Chopping: 2500, 'Gathering Eggs': 3800 },
+  { month: 'Apr', Fishing: 7400, Farming: 11800, Hunting: 6200, Chopping: 2800, 'Gathering Eggs': 4100 },
+  { month: 'May', Fishing: 9200, Farming: 12400, Hunting: 5800, Chopping: 2600, 'Gathering Eggs': 4400 },
+  { month: 'Jun', Fishing: 10100, Farming: 13200, Hunting: 7100, Chopping: 3100, 'Gathering Eggs': 4800 },
+  { month: 'Jul', Fishing: 11300, Farming: 14200, Hunting: 8100, Chopping: 3500, 'Gathering Eggs': 5200 },
 ]
 
 const storyCompletion = [
-  { chapter: 'Intro', rate: 98 },
-  { chapter: 'Bridge', rate: 85 },
-  { chapter: 'Furnace', rate: 71 },
-  { chapter: 'Memory', rate: 58 },
-  { chapter: 'Farming', rate: 45 },
-  { chapter: 'Mining', rate: 31 },
-  { chapter: 'Recovery', rate: 12 },
+  { chapter: 'Awakening', rate: 98 },
+  { chapter: 'The First Color', rate: 85 },
+  { chapter: 'Shadows of the Past', rate: 71 },
+  { chapter: 'Restoring the Hue', rate: 58 },
+  { chapter: 'The Void Encounter', rate: 45 },
+  { chapter: 'Prismatic Core', rate: 31 },
+  { chapter: 'True Anima', rate: 12 },
 ]
 
 const topItems = [
-  { name: 'Wheat Crop', count: 184200, color: '#2563EB' },
-  { name: 'Wheat Seeds', count: 142800, color: '#22C55E' },
-  { name: 'Golden Egg', count: 98400, color: '#F59E0B' },
-  { name: 'Midnight Eel', count: 61700, color: '#8B5CF6' },
-  { name: 'Elder Wood Log', count: 54300, color: '#EC4899' },
+  { name: 'Crimson Anima Crystal', count: 184200, color: '#2563EB' },
+  { name: 'Azure Soul Shard', count: 142800, color: '#22C55E' },
+  { name: 'Golden Essence', count: 98400, color: '#F59E0B' },
+  { name: 'Void Fragment', count: 61700, color: '#8B5CF6' },
+  { name: 'Ethereal Thread', count: 54300, color: '#EC4899' },
 ]
 const maxItems = Math.max(...topItems.map(t => t.count))
 
 const activities = [
-  { player: 'Maple_Harvest', activity: 'Created player account', module: 'Players', time: '2m ago', status: 'success' },
-  { player: 'RiverStone22', activity: 'Added item to inventory', module: 'Inventory', time: '8m ago', status: 'success' },
-  { player: 'FernValley', activity: 'Discovered codex item', module: 'Codex', time: '15m ago', status: 'success' },
-  { player: 'CloudDrifter', activity: 'Completed story event', module: 'World State', time: '22m ago', status: 'success' },
-  { player: 'ThornBriar', activity: 'Completed minigame level', module: 'Minigames', time: '34m ago', status: 'danger' },
-  { player: 'SunPetal', activity: 'Triggered world flag', module: 'World Flags', time: '41m ago', status: 'success' },
-  { player: 'GardenLark', activity: 'Updated farm tile', module: 'World State', time: '1h ago', status: 'success' },
-  { player: 'IronSeeds', activity: 'Triggered world flag', module: 'World Flags', time: '1h ago', status: 'warning' },
+  { player: 'AuraSeeker', activity: 'Created player account', module: 'Players', time: '2m ago', status: 'success' },
+  { player: 'CrimsonBlade', activity: 'Received Pop-Up Reward in Gathering Eggs', module: 'Minigames', time: '8m ago', status: 'success' },
+  { player: 'VoidWalker', activity: 'Talked to NPC Torvak (Neuroticism +1)', module: 'Dialogue', time: '15m ago', status: 'success' },
+  { player: 'AzureMage', activity: 'Completed story event: Phase 1', module: 'World State', time: '22m ago', status: 'success' },
+  { player: 'SoulWeaver', activity: 'Failed minigame: Fishing', module: 'Minigames', time: '34m ago', status: 'danger' },
+  { player: 'PrismaticHero', activity: 'Triggered world flag: Bridge Repaired', module: 'World Flags', time: '41m ago', status: 'success' },
+  { player: 'GoldenKnight', activity: 'Updated OCEAN profile (High Openness)', module: 'Psychometrics', time: '1h ago', status: 'success' },
+  { player: 'ShadowFaller', activity: 'Aborted minigame: Hunting & Battle', module: 'Minigames', time: '1h ago', status: 'warning' },
 ]
 
 const STATUS_STYLES: Record<string, string> = {
@@ -203,7 +203,13 @@ export default function Dashboard() {
                 <p className="text-[12px] text-[#9CA3AF] mt-0.5">Monthly play sessions by type</p>
               </div>
               <div className="flex items-center gap-3">
-                {[{ label: 'Fishing', color: '#2563EB' }, { label: 'Farming', color: '#22C55E' }, { label: 'Mining', color: '#F59E0B' }].map(l => (
+                {[
+                  { label: 'Fishing', color: '#2563EB' },
+                  { label: 'Farming', color: '#22C55E' },
+                  { label: 'Hunting', color: '#F59E0B' },
+                  { label: 'Chopping', color: '#8B5CF6' },
+                  { label: 'Gathering Eggs', color: '#EC4899' },
+                ].map(l => (
                   <div key={l.label} className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full shrink-0" style={{ background: l.color }} />
                     <span className="text-[11px] text-[#6B7280]">{l.label}</span>
@@ -217,9 +223,11 @@ export default function Dashboard() {
                 <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#9CA3AF' }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 11, fill: '#9CA3AF' }} axisLine={false} tickLine={false} tickFormatter={v => `${(v / 1000).toFixed(0)}k`} />
                 <Tooltip contentStyle={tooltipStyle} formatter={(v: unknown) => [(v as number).toLocaleString(), 'Plays']} />
-                <Line type="monotone" dataKey="fishing" stroke="#2563EB" strokeWidth={2} dot={false} />
-                <Line type="monotone" dataKey="farming" stroke="#22C55E" strokeWidth={2} dot={false} />
-                <Line type="monotone" dataKey="mining" stroke="#F59E0B" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="Fishing" stroke="#2563EB" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="Farming" stroke="#22C55E" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="Hunting" stroke="#F59E0B" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="Chopping" stroke="#8B5CF6" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="Gathering Eggs" stroke="#EC4899" strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -239,7 +247,7 @@ export default function Dashboard() {
               <BarChart data={storyCompletion} layout="vertical" margin={{ left: 0, right: 24, top: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#F3F4F6" horizontal={false} />
                 <XAxis type="number" tick={{ fontSize: 11, fill: '#9CA3AF' }} axisLine={false} tickLine={false} tickFormatter={v => `${v}%`} domain={[0, 100]} />
-                <YAxis type="category" dataKey="chapter" tick={{ fontSize: 11, fill: '#6B7280' }} axisLine={false} tickLine={false} width={38} />
+                <YAxis type="category" dataKey="chapter" tick={{ fontSize: 11, fill: '#6B7280' }} axisLine={false} tickLine={false} width={90} />
                 <Tooltip contentStyle={tooltipStyle} formatter={(v: unknown) => [`${v}%`, 'Completion']} />
                 <Bar dataKey="rate" fill="#2563EB" radius={[0, 4, 4, 0]} maxBarSize={20} />
               </BarChart>
@@ -284,9 +292,8 @@ export default function Dashboard() {
               <button
                 key={f}
                 onClick={() => { setFilter(f); setPage(1) }}
-                className={`text-[12px] px-3 py-1.5 rounded-[7px] font-medium transition-colors cursor-pointer capitalize ${
-                  filter === f ? 'bg-[#111827] text-white' : 'text-[#6B7280] hover:bg-[#F3F4F6]'
-                }`}
+                className={`text-[12px] px-3 py-1.5 rounded-[7px] font-medium transition-colors cursor-pointer capitalize ${filter === f ? 'bg-[#111827] text-white' : 'text-[#6B7280] hover:bg-[#F3F4F6]'
+                  }`}
               >
                 {f === 'all' ? 'All' : STATUS_LABELS[f]}
               </button>

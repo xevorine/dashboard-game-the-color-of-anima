@@ -1,6 +1,6 @@
 import {
   ArrowLeft, Plus, Trash2, ChevronUp, ChevronDown, Eye,
-  Save, AlertCircle, User, Mic, BookOpen, X, Copy, Check, Send, AlertTriangle
+  Save, AlertCircle, BookOpen, Copy, Check, Send, AlertTriangle
 } from 'lucide-react'
 import { useState } from 'react'
 

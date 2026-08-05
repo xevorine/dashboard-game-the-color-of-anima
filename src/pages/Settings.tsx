@@ -1,5 +1,15 @@
+type SettingsField =
+  | { label: string; value: string; type: 'text' | 'number' }
+  | { label: string; value: boolean; type: 'toggle' }
+  | { label: string; value: string; type: 'select'; options: string[] }
+
+interface SettingsSection {
+  title: string
+  fields: SettingsField[]
+}
+
 export default function Settings() {
-  const sections = [
+  const sections: SettingsSection[] = [
     {
       title: 'General',
       fields: [
